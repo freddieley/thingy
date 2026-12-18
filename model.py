@@ -19,7 +19,7 @@ class MLP(nn.Module):
         super().__init__()
         if not out_dim: out_dim = in_dim
         self.fc_1 = nn.Linear(in_dim, in_dim*scale, bias=bias)
-        self.act = nn.ReLU()
+        self.act = nn.GELU()
         self.fc_2 = nn.Linear(in_dim*scale, out_dim, bias=bias)
         self.drop = nn.Dropout(drop_p)
 
