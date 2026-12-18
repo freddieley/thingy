@@ -15,7 +15,7 @@ class Config:
 
 class MLP(nn.Module):
 
-    def __init_f_(self, in_dim: int, out_dim: int, scale: int = 4, drop_p: float = 0.5, bias: bool = False):
+    def __init__(self, in_dim: int, out_dim: int, scale: int = 4, drop_p: float = 0.5, bias: bool = False):
         super().__init__()
         if not out_dim: out_dim = in_dim
         self.fc_1 = nn.Linear(in_dim, in_dim*scale, bias=bias)
