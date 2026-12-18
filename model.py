@@ -56,14 +56,12 @@ class SelfAttention(nn.Module):
     def self_attention(self, x: torch.Tensor) -> torch.Tensor:
         # x: (b,t,d) -> (b,H,t,dH)
         b, t, _ = x.shape
-        print(x.shape)
         mask = self.mask(b, t)
         Q, K, V = self.qkv(x).chunk(3, dim=-1)
         Q: torch.Tensor = Q.reshape(b, t, self.heads, self.head_dim).transpose(1, 2)  # (b,t,d) -> (b,t,H,dH) -> (b,H,t,dH)
         K: torch.Tensor = K.reshape(b, t, self.heads, self.head_dim).transpose(1, 2)
         V: torch.Tensor = V.reshape(b, t, self.heads, self.head_dim).transpose(1, 2)
-        attn = Q @ K.transpose(-2, -1)  
-        print(attn.shape)
+        attn = Q @ K.transpose(-2, -1)
         attn = attn * self.scale
         attn = attn * self.temperature
         if self.is_causal:
@@ -96,5 +94,9 @@ cfg = Config()
 thing = AttentionBlock(cfg)
 
 x = torch.randn((cfg.batch_size, cfg.block_size, cfg.embed_dim))
+y = torch.randn_like(x)
 
-print(thing(x))
+pred = thing(x)
+loss = F.cross_entropy(pred, y)
+loss.backward()
+print(pred, loss)
